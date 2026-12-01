@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const OUT = path.resolve("out");
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.smartbillmanager";
@@ -329,4 +330,16 @@ test("all 4 App vs. Spreadsheet comparison pages and desktop Play QR SVG bridge 
     const html = fs.readFileSync(pageWithQr, "utf8");
     assert.ok(html.includes(`src="/play-qr.svg"`), `${path.relative(OUT, pageWithQr)} missing desktop QR bridge`);
   }
+});
+
+test("content-iteration-report.mjs runs cleanly across all 59 app routes without missing H1 or missing CTA signals", () => {
+  const reportPath = path.resolve("reports/content-iteration.md");
+  execFileSync(process.execPath, [path.resolve("scripts/content-iteration-report.mjs"), "--output", reportPath], {
+    stdio: "pipe",
+  });
+  assert.ok(fs.existsSync(reportPath), "Expected reports/content-iteration.md to be generated");
+  const md = fs.readFileSync(reportPath, "utf8");
+  assert.ok(md.includes("- Content pages scanned: 59"), "Expected 59 content pages scanned in content-iteration report");
+  assert.ok(!md.includes("missing H1"), "No page should be flagged for missing H1");
+  assert.ok(!md.includes("missing conversion CTA"), "No content page should be flagged for missing conversion CTA");
 });

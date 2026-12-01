@@ -37,7 +37,7 @@ function walk(dir) {
 }
 
 function routeFromPage(file) {
-  const relative = path.relative(appRoot, path.dirname(file)).split(path.sep);
+  const relative = path.relative(appRoot, path.dirname(file)).split(path.sep).filter(Boolean);
   if (!relative.length) return "/";
   return "/" + relative.join("/") + "/";
 }
@@ -66,17 +66,50 @@ function escapeCell(value) {
   return String(value).replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
+function normalizeRoutePath(raw) {
+  if (!raw || !raw.startsWith("/")) return null;
+  const cleaned = raw.split(/[?#]/)[0].trim();
+  if (!cleaned || cleaned === "/") return "/";
+  return cleaned.endsWith("/") ? cleaned : cleaned + "/";
+}
+
+function extractInternalLinks(source, route) {
+  const found = new Set();
+  for (const m of source.matchAll(/(?:href|to|calculatorHref|relatedHref)\s*[:=]\s*["'](\/[^"'?#]*)["']/g)) {
+    const norm = normalizeRoutePath(m[1]);
+    if (norm) found.add(norm);
+  }
+  for (const m of source.matchAll(/\[\s*["'](\/[a-z0-9/_-]+)["']/gi)) {
+    const norm = normalizeRoutePath(m[1]);
+    if (norm) found.add(norm);
+  }
+  if (route === "/blog/") {
+    for (const m of source.matchAll(/\[\s*["']([a-z0-9-]+)["']\s*,/g)) {
+      found.add(`/blog/${m[1]}/`);
+    }
+  }
+  return [...found];
+}
+
 const files = walk(appRoot);
 const pages = files.map((file) => {
   const source = fs.readFileSync(file, "utf8");
   const route = routeFromPage(file);
-  const h1 = [...source.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].length;
-  const links = [...source.matchAll(/(?:href|to)=["'](\/[^"'?#]*)/g)].map((m) => m[1]);
-  const internalLinks = [...new Set(links)];
+  const usesSharedLanding = /<(?:ProblemLanding|SpreadsheetComparisonLanding|DeepLinkLanding)\b/.test(source);
+  const h1 = usesSharedLanding
+    ? 1
+    : [...source.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].length;
+  const internalLinkTargets = extractInternalLinks(source, route);
   const wordCount = countWords(source);
-  const hasCta = hasAny(source, [/data-conversion=/, /Google Play/i, /Get Smart Bill Manager/i, /Download/i]);
-  const hasRelated = hasAny(source, [/related/i, /supporting/i, /Related links/i]);
-  const hasImage = /<img\b/i.test(source);
+  const hasCta = hasAny(source, [
+    /data-conversion=/,
+    /\b(?:PlayCta|OpenInAppCta|AppCta|BlogArticleCta|ProblemLanding|SpreadsheetComparisonLanding|DeepLinkLanding)\b/,
+    /Google Play/i,
+    /Get Smart Bill Manager/i,
+    /Download/i
+  ]);
+  const hasRelated = hasAny(source, [/related/i, /supporting/i, /Related links/i, /relatedLinks/]);
+  const hasImage = /<(?:img|BlogHeroImage)\b/i.test(source);
   const priority = PRIORITY_PATHS.get(route) ?? (route.startsWith("/blog/") ? "P2" : "P3");
   const issues = [];
   if (h1 !== 1) issues.push(h1 === 0 ? "missing H1" : "multiple H1");
@@ -84,14 +117,26 @@ const pages = files.map((file) => {
   if (!hasCta && !["/privacy/", "/support/"].includes(route)) issues.push("missing conversion CTA");
   if (route.startsWith("/blog/") && route !== "/blog/" && !hasRelated) issues.push("review related links");
   if (route.startsWith("/blog/") && route !== "/blog/" && !hasImage) issues.push("review article imagery");
-  return { route, file: path.relative(process.cwd(), file), wordCount, h1, internalLinks: internalLinks.length, hasCta, hasRelated, hasImage, priority, issues };
+  return {
+    route,
+    file: path.relative(process.cwd(), file),
+    wordCount,
+    h1,
+    internalLinks: internalLinkTargets.length,
+    internalLinkTargets,
+    hasCta,
+    hasRelated,
+    hasImage,
+    priority,
+    issues
+  };
 }).sort((a, b) => a.priority.localeCompare(b.priority) || a.route.localeCompare(b.route));
 
 const issuePages = pages.filter((p) => p.issues.length);
 const contentPages = pages.filter((p) => !["/privacy/", "/support/"].includes(p.route));
 const incoming = new Map(contentPages.map((p) => [p.route, 0]));
 for (const page of contentPages) {
-  for (const target of page.internalLinks) {
+  for (const target of page.internalLinkTargets) {
     if (incoming.has(target) && target !== page.route) incoming.set(target, incoming.get(target) + 1);
   }
 }
