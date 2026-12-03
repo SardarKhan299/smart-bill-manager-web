@@ -343,3 +343,15 @@ test("content-iteration-report.mjs runs cleanly across all 59 app routes without
   assert.ok(!md.includes("missing H1"), "No page should be flagged for missing H1");
   assert.ok(!md.includes("missing conversion CTA"), "No content page should be flagged for missing conversion CTA");
 });
+
+test("DESIGN.md exists at root and app/globals.css implements canonical design tokens and tabular numerals", () => {
+  const designMdPath = path.resolve("DESIGN.md");
+  assert.ok(fs.existsSync(designMdPath), "Expected DESIGN.md at repository root");
+  const designMd = fs.readFileSync(designMdPath, "utf8");
+  assert.ok(designMd.includes("#1565C0") && designMd.includes("#F8FAFC"), "DESIGN.md must document core Financial Cobalt & Slate tokens");
+
+  const css = fs.readFileSync(path.resolve("app/globals.css"), "utf8");
+  for (const token of ["--bg-canvas", "--bg-surface", "--border-subtle", "--color-primary", "tabular-nums"]) {
+    assert.ok(css.includes(token), `app/globals.css missing required DESIGN.md token "${token}"`);
+  }
+});
