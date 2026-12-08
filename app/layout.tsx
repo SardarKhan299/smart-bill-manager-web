@@ -3,6 +3,7 @@ import "./globals.css";
 import Link from "next/link";
 import {SiteJsonLd} from "./site-jsonld";
 import {buildPlayStoreUrl} from "./conversion-cta";
+import {UtmPlayReferrerForwarder} from "./utm-attribution";
 
 const SITE_URL = "https://smart-bill-manager-web.sardar-khan299.workers.dev";
 const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
@@ -42,6 +43,7 @@ export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en-GB"><body>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <SiteJsonLd/>
+    <UtmPlayReferrerForwarder/>
     <header><div className="container nav">
       <Link className="logo" href="/"><span className="logo-mark">SB</span>Smart Bill Manager</Link>
       <nav className="nav-links" aria-label="Primary navigation">

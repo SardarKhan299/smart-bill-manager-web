@@ -12,18 +12,50 @@ export function sanitizePlacement(placement: string): string {
   );
 }
 
+export interface UtmAttribution {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  deep_link_route?: string;
+}
+
+export function sanitizeUtmValue(value?: string): string {
+  if (!value) return "";
+  return String(value)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 80);
+}
+
 export function buildPlayStoreUrl(
   placement: string = "website",
-  deepLinkRoute?: string
+  deepLinkRoute?: string,
+  utm?: UtmAttribution
 ): string {
-  const campaign = sanitizePlacement(placement);
+  const cleanPlacement = sanitizePlacement(placement);
+  const source = sanitizeUtmValue(utm?.utm_source) || "website";
+  const medium = sanitizeUtmValue(utm?.utm_medium) || "seo";
+  const campaign = sanitizeUtmValue(utm?.utm_campaign) || cleanPlacement;
+  const content = sanitizeUtmValue(utm?.utm_content);
+  const term = sanitizeUtmValue(utm?.utm_term);
   const cleanRoute = deepLinkRoute
     ? sanitizePlacement(deepLinkRoute.replace(/^\/+|\/+$/g, ""))
-    : "";
-  const referrer = cleanRoute
-    ? `utm_source=website&utm_medium=seo&utm_campaign=${campaign}&deep_link_route=${cleanRoute}`
-    : `utm_source=website&utm_medium=seo&utm_campaign=${campaign}`;
-  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
+    : sanitizePlacement((utm?.deep_link_route || "").replace(/^\/+|\/+$/g, ""));
+
+  const params = new URLSearchParams();
+  params.set("utm_source", source);
+  params.set("utm_medium", medium);
+  params.set("utm_campaign", campaign);
+  if (content) params.set("utm_content", content);
+  if (term) params.set("utm_term", term);
+  if (utm?.utm_source) params.set("web_placement", cleanPlacement);
+  if (cleanRoute && cleanRoute !== "website") params.set("deep_link_route", cleanRoute);
+
+  return `${PLAY_URL}&referrer=${encodeURIComponent(params.toString())}`;
 }
 
 export function buildAndroidIntentUrl(route: string, playUrl: string = PLAY_URL): string {
