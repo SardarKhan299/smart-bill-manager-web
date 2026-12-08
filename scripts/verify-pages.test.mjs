@@ -332,14 +332,14 @@ test("all 4 App vs. Spreadsheet comparison pages and desktop Play QR SVG bridge 
   }
 });
 
-test("content-iteration-report.mjs runs cleanly across all 59 app routes without missing H1 or missing CTA signals", () => {
+test("content-iteration-report.mjs runs cleanly across all 60 app routes without missing H1 or missing CTA signals", () => {
   const reportPath = path.resolve("reports/content-iteration.md");
   execFileSync(process.execPath, [path.resolve("scripts/content-iteration-report.mjs"), "--output", reportPath], {
     stdio: "pipe",
   });
   assert.ok(fs.existsSync(reportPath), "Expected reports/content-iteration.md to be generated");
   const md = fs.readFileSync(reportPath, "utf8");
-  assert.ok(md.includes("- Content pages scanned: 59"), "Expected 59 content pages scanned in content-iteration report");
+  assert.ok(md.includes("- Content pages scanned: 60"), "Expected 60 content pages scanned in content-iteration report");
   assert.ok(!md.includes("missing H1"), "No page should be flagged for missing H1");
   assert.ok(!md.includes("missing conversion CTA"), "No content page should be flagged for missing conversion CTA");
 });
