@@ -230,13 +230,13 @@ test("all 9 free calculators have WebApplication free Offer JSON-LD, OG/Twitter 
   }
 });
 
-test("all 15 blog articles and legacy feature pages include Android deep links, Play Install Referrer UTM attribution, skip-link, and SEO audit docs", () => {
+test("all blog articles (16+) and legacy feature pages include Android deep links, Play Install Referrer UTM attribution, skip-link, and SEO audit docs", () => {
   const blogDir = path.join(OUT, "blog");
   const blogSlugs = fs
     .readdirSync(blogDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name);
-  assert.equal(blogSlugs.length, 15, `Expected 15 blog articles, found ${blogSlugs.length}`);
+  assert.ok(blogSlugs.length >= 16, `Expected at least 16 blog articles, found ${blogSlugs.length}`);
   assert.ok(blogSlugs.includes("import-bank-csv-offline-guide"), "Missing import-bank-csv-offline-guide blog directory");
   const blogHubHtml = fs.readFileSync(path.join(OUT, "blog", "index.html"), "utf8");
   assert.ok(blogHubHtml.includes("/blog/import-bank-csv-offline-guide/"), "/blog/ hub missing link to import-bank-csv-offline-guide");
@@ -332,14 +332,15 @@ test("all 4 App vs. Spreadsheet comparison pages and desktop Play QR SVG bridge 
   }
 });
 
-test("content-iteration-report.mjs runs cleanly across all 60 app routes without missing H1 or missing CTA signals", () => {
+test("content-iteration-report.mjs runs cleanly across all 61+ app routes without missing H1 or missing CTA signals", () => {
   const reportPath = path.resolve("reports/content-iteration.md");
   execFileSync(process.execPath, [path.resolve("scripts/content-iteration-report.mjs"), "--output", reportPath], {
     stdio: "pipe",
   });
   assert.ok(fs.existsSync(reportPath), "Expected reports/content-iteration.md to be generated");
   const md = fs.readFileSync(reportPath, "utf8");
-  assert.ok(md.includes("- Content pages scanned: 60"), "Expected 60 content pages scanned in content-iteration report");
+  const match = md.match(/- Content pages scanned: (\d+)/);
+  assert.ok(match && Number(match[1]) >= 61, "Expected at least 61 content pages scanned in content-iteration report");
   assert.ok(!md.includes("missing H1"), "No page should be flagged for missing H1");
   assert.ok(!md.includes("missing conversion CTA"), "No content page should be flagged for missing conversion CTA");
 });

@@ -31,6 +31,7 @@ const problemGuides = [
 ];
 
 const posts = [
+  ["offline-budget-planner-no-bank-login", "Offline Budget Planner Without Bank Login: Why Privacy Beats Cloud Sync", "Stop handing over bank passwords or paying $15/mo for cloud apps — track bills, subscriptions, and Safe-to-Spend 100% offline."],
   ["how-to-track-monthly-bills", "How to Track Monthly Bills Without Missing Due Dates", "A practical way to organise recurring household bills and keep upcoming commitments visible."],
   ["household-bill-checklist", "Household Bill Checklist: What to Track Each Month", "A practical checklist for recurring payments, due dates, changing amounts and monthly planning."],
   ["safe-to-spend-vs-bank-balance", "Safe-to-Spend vs Bank Balance: What Is the Difference?", "Why your current bank balance may not represent the amount you can comfortably spend."],
