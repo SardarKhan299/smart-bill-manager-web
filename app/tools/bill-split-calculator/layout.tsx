@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Bill Split Calculator — Split Rent, Utilities & Group Expenses",
+  title: "Bill Splitter Calculator — Split Rent, Utilities & Group Expenses Free",
   description:
-    "Free shared bill and rent split calculator with tip, tax/fees and a 1-tap shareable summary. Split household bills fairly with no account sign-up.",
+    "Free online bill splitter calculator for rent, utilities, dinner & group trips with tip, tax/fees and a 1-tap shareable summary. No account sign-up required.",
   keywords: [
+    "bill splitter calculator",
     "bill split calculator",
     "split bill calculator",
     "rent split calculator",
     "utility bill splitter",
-    "tip and bill split calculator",
+    "tip and bill splitter calculator",
   ],
   alternates: { canonical: "/tools/bill-split-calculator/" },
   openGraph: {
-    title: "Bill Split Calculator — Split Rent, Utilities & Shared Bills | Smart Bill Manager",
+    title: "Bill Splitter Calculator — Split Rent, Utilities & Shared Bills | Smart Bill Manager",
     description:
       "Split rent, utilities, groceries or dinner with tip and extra fees privately in your browser — and copy a clean summary in 1 tap.",
     url: "/tools/bill-split-calculator/",

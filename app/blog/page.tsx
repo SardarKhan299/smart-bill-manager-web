@@ -31,6 +31,9 @@ const problemGuides = [
 ];
 
 const posts = [
+  ["ynab-free-alternative", "Best YNAB Free Alternative on Android (No Bank Login, 100% Offline)", "Stop paying $109/year for cloud budgeting — track bills, category caps, and Safe-to-Spend 100% offline."],
+  ["biweekly-budget-planner", "Biweekly Budget Planner: How to Split Monthly Bills Across 2 Paychecks", "Use the half-payment rule and Payday Check-In alerts to eliminate first-of-month cash crunches."],
+  ["rocket-money-alternative", "Best Rocket Money Alternative Without Bank Login or Monthly Traps", "Track subscriptions, free trials, and bills privately on Android without broken bank syncs."],
   ["january-bill-ambush-checklist", "How to Survive the January Bill Ambush: A 10-Minute Checklist", "Map semiannual insurance, forgotten yearly subscriptions, and holiday bills before January hits — using a simple offline budget planner."],
   ["offline-budget-planner-no-bank-login", "Offline Budget Planner Without Bank Login: Why Privacy Beats Cloud Sync", "Stop handing over bank passwords or paying $15/mo for cloud apps — track bills, subscriptions, and Safe-to-Spend 100% offline."],
   ["how-to-track-monthly-bills", "How to Track Monthly Bills Without Missing Due Dates", "A practical way to organise recurring household bills and keep upcoming commitments visible."],
