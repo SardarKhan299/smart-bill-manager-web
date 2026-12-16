@@ -36,6 +36,9 @@ export const metadata:Metadata={
   manifest:"/manifest.webmanifest",
   category:"finance",
   ...(GOOGLE_SITE_VERIFICATION ? {verification:{google:GOOGLE_SITE_VERIFICATION}} : {}),
+  other: {
+    "p:domain_verify": "2efc95ed020a6c1bdf99f2593fab1935",
+  },
   robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}},
 };
 
