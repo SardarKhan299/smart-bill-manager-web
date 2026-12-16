@@ -29,6 +29,9 @@ export const metadata: Metadata = {
       "Know what you owe and what you can safely spend with a private, local-first Android finance app.",
     images: ["/og-image.svg"],
   },
+  other: {
+    "p:domain_verify": "2efc95ed020a6c1bdf99f2593fab1935",
+  },
 };
 
 const features = [
