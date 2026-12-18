@@ -1,13 +1,27 @@
 const SITE_URL = "https://smart-bill-manager-web.sardar-khan299.workers.dev";
 
 export function SiteJsonLd(){
+  const sameAs = [
+    "https://play.google.com/store/apps/details?id=com.smartbillmanager",
+    "https://www.crunchbase.com/organization/smart-bill-manager",
+    "https://linktr.ee/smartbillmanager",
+    "https://heylink.me/smartbillmanager/",
+    "https://hashnode.com/@smartbillmanager",
+    "https://www.producthunt.com/products/budget-planner-bill-tracker",
+    "https://www.indiehackers.com/product/smart-bill-manager",
+    "https://dev.to/sardar_khan_a264a03a8be27",
+    "https://bsky.app/profile/sardarkhan299.bsky.social",
+    "https://mastodon.social/@sardarkhan299"
+  ];
+
   const organization={
     "@context":"https://schema.org",
     "@type":"Organization",
     "@id":`${SITE_URL}/#organization`,
     "name":"Smart Bill Manager",
     "url":`${SITE_URL}/`,
-    "logo":`${SITE_URL}/icon.svg`
+    "logo":`${SITE_URL}/icon.svg`,
+    "sameAs": sameAs
   };
 
   const website={
