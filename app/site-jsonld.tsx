@@ -7,6 +7,7 @@ export function SiteJsonLd(){
     "https://linktr.ee/smartbillmanager",
     "https://heylink.me/smartbillmanager/",
     "https://hashnode.com/@smartbillmanager",
+    "https://about.me/smartbillmanager",
     "https://www.producthunt.com/products/budget-planner-bill-tracker",
     "https://www.indiehackers.com/product/smart-bill-manager",
     "https://dev.to/sardar_khan_a264a03a8be27",
