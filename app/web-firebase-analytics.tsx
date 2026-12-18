@@ -19,7 +19,7 @@ import { usePathname } from "next/navigation";
  * Firebase Console Web App Measurement ID (G-XXXXXXXXXX) from Property 551930425.
  */
 export const FIREBASE_WEB_MEASUREMENT_ID =
-  process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "";
+  process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-GSVC00ZB4J";
 
 declare global {
   interface Window {
