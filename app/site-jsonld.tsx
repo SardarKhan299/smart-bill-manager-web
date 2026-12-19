@@ -3,6 +3,7 @@ const SITE_URL = "https://smart-bill-manager-web.sardar-khan299.workers.dev";
 export function SiteJsonLd(){
   const sameAs = [
     "https://play.google.com/store/apps/details?id=com.smartbillmanager",
+    "https://www.youtube.com/@SmartBillManager",
     "https://www.crunchbase.com/organization/smart-bill-manager",
     "https://linktr.ee/smartbillmanager",
     "https://heylink.me/smartbillmanager/",
