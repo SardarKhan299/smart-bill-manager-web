@@ -46,7 +46,7 @@ export const metadata:Metadata={
 export default function RootLayout({children}:{children:React.ReactNode}){
   const gaMeasurementId = (process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-GSVC00ZB4J").trim();
   const gaBootstrapScript = gaMeasurementId.startsWith("G-")
-    ? `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;window.__sbmGtagReady=true;gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`
+    ? `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;window.__sbmGtagReady=true;gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{send_page_view:true,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`
     : "";
   return <html lang="en-GB">
     <head>

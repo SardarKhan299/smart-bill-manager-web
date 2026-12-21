@@ -82,7 +82,7 @@ export function WebFirebaseAnalytics() {
       window.__sbmGtagReady = true;
       window.gtag("js", new Date());
       window.gtag("config", id, {
-        send_page_view: false, // Sent manually per Next.js route transition below
+        send_page_view: true,
         anonymize_ip: true,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
@@ -115,17 +115,11 @@ export function WebFirebaseAnalytics() {
     let calcCompletedSent = false;
     const firedScrollMarks = new Set<number>();
 
-    // Page view + structured journey step
-    safeGtag("event", "page_view", {
-      page_path: pathname,
-      page_title: document.title,
-      page_location: window.location.href,
-      page_type: pageType,
-      ...utm,
-    });
-
+    // Structured journey step (page_view is handled once by GA4 config + Enhanced Measurement
+    // to prevent double-counting when Next.js App Router normalizes history state on hydration)
     safeGtag("event", "web_journey_step", {
       page_path: pathname,
+      page_title: document.title,
       page_type: pageType,
       referrer_host: document.referrer ? (() => {
         try { return new URL(document.referrer).hostname; } catch { return "unknown"; }
