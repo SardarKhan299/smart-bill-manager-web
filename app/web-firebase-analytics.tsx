@@ -25,6 +25,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    __sbmGtagReady?: boolean;
   }
 }
 
@@ -61,23 +62,32 @@ export function WebFirebaseAnalytics() {
   const pathname = usePathname() || "/";
   const initializedRef = useRef(false);
 
-  // 1. Bootstrap gtag.js once when Measurement ID is configured
+  // 1. Ensure gtag.js is bootstrapped (normally already initialized in <head> before hydration)
   useEffect(() => {
     const id = FIREBASE_WEB_MEASUREMENT_ID.trim();
     if (!id || !id.startsWith("G-") || initializedRef.current) return;
     initializedRef.current = true;
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
-    };
-    window.gtag("js", new Date());
-    window.gtag("config", id, {
-      send_page_view: false, // Sent manually per Next.js route transition below
-      anonymize_ip: true,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-    });
+    if (typeof window.gtag !== "function") {
+      // CRITICAL: gtag.js strictly requires a native `arguments` object in dataLayer,
+      // NEVER a rest-parameter Array (...args), or gtag.js silently drops all events.
+      window.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
+      };
+    }
+
+    if (!window.__sbmGtagReady) {
+      window.__sbmGtagReady = true;
+      window.gtag("js", new Date());
+      window.gtag("config", id, {
+        send_page_view: false, // Sent manually per Next.js route transition below
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+    }
 
     const scriptId = "sbm-firebase-gtag";
     if (!document.getElementById(scriptId)) {
@@ -142,6 +152,7 @@ export function WebFirebaseAnalytics() {
           page_type: pageType,
           placement: placement || "inline",
           cta_label: label,
+          transport_type: "beacon",
           ...utm,
         });
       } else if (convType === "open-in-app" || href.startsWith("intent://")) {
@@ -152,6 +163,7 @@ export function WebFirebaseAnalytics() {
           page_type: pageType,
           placement: placement || "inline",
           cta_label: label,
+          transport_type: "beacon",
           ...utm,
         });
       } else if (clickable.tagName === "A" || clickable.tagName === "BUTTON") {

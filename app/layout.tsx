@@ -44,7 +44,24 @@ export const metadata:Metadata={
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en-GB"><body>
+  const gaMeasurementId = (process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-GSVC00ZB4J").trim();
+  const gaBootstrapScript = gaMeasurementId.startsWith("G-")
+    ? `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;window.__sbmGtagReady=true;gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{send_page_view:false,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`
+    : "";
+  return <html lang="en-GB">
+    <head>
+      {gaMeasurementId.startsWith("G-") && (
+        <>
+          <script
+            id="sbm-firebase-gtag"
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`}
+          />
+          <script dangerouslySetInnerHTML={{__html: gaBootstrapScript}} />
+        </>
+      )}
+    </head>
+    <body>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <SiteJsonLd/>
     <UtmPlayReferrerForwarder/>
