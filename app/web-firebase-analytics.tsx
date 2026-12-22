@@ -217,21 +217,35 @@ export function WebFirebaseAnalytics() {
       }
     };
 
-    // Client-side JS error & unhandled promise rejection monitor
+    // Client-side JS error & unhandled promise rejection monitor (ignores noisy browser-extension & ResizeObserver events)
+    const isBenignClientNoise = (msg: string, src: string) => {
+      const m = msg.toLowerCase();
+      const s = src.toLowerCase();
+      if (m === "script error." || m === "script error") return true;
+      if (m.includes("resizeobserver loop")) return true;
+      if (s.startsWith("chrome-extension://") || s.startsWith("moz-extension://") || s.startsWith("safari-extension://")) return true;
+      return false;
+    };
+
     const onError = (ev: ErrorEvent) => {
+      const msg = String(ev.message || "unknown_error").slice(0, 120);
+      const rawSrc = String(ev.filename || "");
+      if (isBenignClientNoise(msg, rawSrc)) return;
       safeGtag("event", "web_client_error", {
         page_path: pathname,
         page_type: pageType,
-        error_message: String(ev.message || "unknown_error").slice(0, 120),
-        error_source: String(ev.filename || "").split("/").pop()?.slice(0, 60) || "inline",
+        error_message: msg,
+        error_source: rawSrc.split("/").pop()?.slice(0, 60) || "inline",
       });
     };
 
     const onRejection = (ev: PromiseRejectionEvent) => {
+      const msg = String(ev.reason || "unhandled_rejection").slice(0, 120);
+      if (isBenignClientNoise(msg, "")) return;
       safeGtag("event", "web_client_error", {
         page_path: pathname,
         page_type: pageType,
-        error_message: String(ev.reason || "unhandled_rejection").slice(0, 120),
+        error_message: msg,
         error_source: "promise_rejection",
       });
     };
