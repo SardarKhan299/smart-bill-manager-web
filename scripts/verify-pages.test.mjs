@@ -238,8 +238,10 @@ test("all blog articles (16+) and legacy feature pages include Android deep link
     .map((d) => d.name);
   assert.ok(blogSlugs.length >= 16, `Expected at least 16 blog articles, found ${blogSlugs.length}`);
   assert.ok(blogSlugs.includes("import-bank-csv-offline-guide"), "Missing import-bank-csv-offline-guide blog directory");
+  assert.ok(blogSlugs.includes("bill-organizer-stop-late-fees"), "Missing bill-organizer-stop-late-fees blog directory");
   const blogHubHtml = fs.readFileSync(path.join(OUT, "blog", "index.html"), "utf8");
   assert.ok(blogHubHtml.includes("/blog/import-bank-csv-offline-guide/"), "/blog/ hub missing link to import-bank-csv-offline-guide");
+  assert.ok(blogHubHtml.includes("/blog/bill-organizer-stop-late-fees/"), "/blog/ hub missing link to bill-organizer-stop-late-fees");
 
   for (const slug of blogSlugs) {
     const html = fs.readFileSync(path.join(blogDir, slug, "index.html"), "utf8");

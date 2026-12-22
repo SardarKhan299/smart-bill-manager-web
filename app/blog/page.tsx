@@ -31,6 +31,7 @@ const problemGuides = [
 ];
 
 const posts = [
+  ["bill-organizer-stop-late-fees", "Bill Organizer & Payment Reminders: Stop $35 Late Fees Without Bank Login", "Catch monthly bills, irregular annual charges, and auto-renewing subscriptions with local reminders — zero bank login."],
   ["ynab-free-alternative", "Best YNAB Free Alternative on Android (No Bank Login, 100% Offline)", "Stop paying $109/year for cloud budgeting — track bills, category caps, and Safe-to-Spend 100% offline."],
   ["biweekly-budget-planner", "Biweekly Budget Planner: How to Split Monthly Bills Across 2 Paychecks", "Use the half-payment rule and Payday Check-In alerts to eliminate first-of-month cash crunches."],
   ["rocket-money-alternative", "Best Rocket Money Alternative Without Bank Login or Monthly Traps", "Track subscriptions, free trials, and bills privately on Android without broken bank syncs."],
