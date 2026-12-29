@@ -34,9 +34,25 @@ function classifyPageType(pathname: string): string {
   if (pathname.startsWith("/go")) return "go_bridge";
   if (pathname.startsWith("/tools")) return "calculator";
   if (pathname.startsWith("/blog")) return "blog";
-  if (pathname.startsWith("/compare")) return "compare";
+  if (pathname.startsWith("/compare") || pathname.startsWith("/vs")) return "compare";
   if (pathname.startsWith("/download")) return "download";
   if (pathname.startsWith("/pricing") || pathname.startsWith("/pro")) return "pricing";
+  if (pathname.startsWith("/faq")) return "faq";
+  if (pathname.startsWith("/features")) return "features";
+  if (pathname.startsWith("/privacy") || pathname.startsWith("/terms")) return "legal";
+  if (pathname.startsWith("/support")) return "support";
+  if (
+    pathname.startsWith("/bill-") ||
+    pathname.startsWith("/subscription-") ||
+    pathname.startsWith("/debt-") ||
+    pathname.startsWith("/warranty-") ||
+    pathname.startsWith("/budget-") ||
+    pathname.startsWith("/offline-") ||
+    pathname.startsWith("/safe-to-spend") ||
+    pathname.startsWith("/daily-cash-")
+  ) {
+    return "feature_landing";
+  }
   return "landing";
 }
 
@@ -44,11 +60,37 @@ function readUtmParams(): Record<string, string> {
   if (typeof window === "undefined") return {};
   const sp = new URLSearchParams(window.location.search);
   const out: Record<string, string> = {};
-  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
     const val = sp.get(key);
     if (val) out[key] = val.slice(0, 80);
   }
+  if (Object.keys(out).length > 0) return out;
+  // Preserve original landing UTMs across multi-page web journeys via sessionStorage
+  try {
+    const raw = window.sessionStorage.getItem("sbm_utm_attribution_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+        const val = typeof parsed?.[key] === "string" ? (parsed[key] as string) : "";
+        if (val) out[key] = val.slice(0, 80);
+      }
+    }
+  } catch {
+    // Ignore storage access errors in restricted/private browsers
+  }
   return out;
+}
+
+function nextSessionStep(): number {
+  if (typeof window === "undefined") return 1;
+  try {
+    const cur = Number(window.sessionStorage.getItem("sbm_web_step_v1") || "0") || 0;
+    const next = cur + 1;
+    window.sessionStorage.setItem("sbm_web_step_v1", String(next));
+    return next;
+  } catch {
+    return 1;
+  }
 }
 
 function safeGtag(...args: unknown[]) {
@@ -107,6 +149,7 @@ export function WebFirebaseAnalytics() {
     const enteredAt = Date.now();
     const pageType = classifyPageType(pathname);
     const utm = readUtmParams();
+    const sessionStep = nextSessionStep();
     let maxScrollPct = 0;
     let convertedToPlay = false;
     let lastInteraction = "page_enter";
@@ -121,11 +164,20 @@ export function WebFirebaseAnalytics() {
       page_path: pathname,
       page_title: document.title,
       page_type: pageType,
+      session_step: sessionStep,
       referrer_host: document.referrer ? (() => {
         try { return new URL(document.referrer).hostname; } catch { return "unknown"; }
       })() : "direct",
       ...utm,
     });
+
+    if (pageType === "go_bridge") {
+      safeGtag("event", "web_bio_bridge_view", {
+        page_path: pathname,
+        session_step: sessionStep,
+        ...utm,
+      });
+    }
 
     // Global delegated click listener for CTAs, Play downloads, Open-in-App, nav & outbound links
     const onClick = (ev: MouseEvent) => {
@@ -165,11 +217,27 @@ export function WebFirebaseAnalytics() {
         safeGtag("event", "web_ui_click", {
           page_path: pathname,
           page_type: pageType,
+          session_step: sessionStep,
           element_type: clickable.tagName.toLowerCase(),
           element_label: label,
           target_path: href.startsWith("/") ? href.slice(0, 80) : href.startsWith("http") ? "external" : "action",
+          ...utm,
         });
       }
+    };
+
+    // Track FAQ / expandable <details> disclosure interactions (zero PII)
+    const onToggle = (ev: Event) => {
+      const details = ev.target as HTMLDetailsElement | null;
+      if (!details || details.tagName !== "DETAILS" || !details.open) return;
+      const summaryText = (details.querySelector("summary")?.textContent || "").trim().slice(0, 80);
+      lastInteraction = `faq_open:${summaryText.slice(0, 40)}`;
+      safeGtag("event", "web_faq_expand", {
+        page_path: pathname,
+        page_type: pageType,
+        question: summaryText,
+        ...utm,
+      });
     };
 
     // Calculator input engagement (strictly counts interactions — NEVER reads or transmits typed numbers!)
@@ -259,11 +327,13 @@ export function WebFirebaseAnalytics() {
       safeGtag("event", "web_page_exit", {
         page_path: pathname,
         page_type: pageType,
+        session_step: sessionStep,
         dwell_sec: dwellSec,
         max_scroll_pct: maxScrollPct,
         converted_to_play: convertedToPlay ? "yes" : "no",
         last_interaction: lastInteraction.slice(0, 80),
         transport_type: "beacon",
+        ...utm,
       });
     };
 
@@ -272,6 +342,7 @@ export function WebFirebaseAnalytics() {
     };
 
     document.addEventListener("click", onClick, true);
+    document.addEventListener("toggle", onToggle, true);
     document.addEventListener("input", onInputOrChange, true);
     document.addEventListener("change", onInputOrChange, true);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -283,6 +354,7 @@ export function WebFirebaseAnalytics() {
     return () => {
       sendExit();
       document.removeEventListener("click", onClick, true);
+      document.removeEventListener("toggle", onToggle, true);
       document.removeEventListener("input", onInputOrChange, true);
       document.removeEventListener("change", onInputOrChange, true);
       window.removeEventListener("scroll", onScroll);
