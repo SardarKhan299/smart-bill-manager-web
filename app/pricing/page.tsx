@@ -71,6 +71,8 @@ export default function Page() {
           </div>
         </div>
         <p className="related">
+          <Link href="/vs/ynab/">Compare vs. YNAB ($109/yr)</Link> ·{" "}
+          <Link href="/vs/rocket-money/">Compare vs. Rocket Money</Link> ·{" "}
           <Link href="/features/">All features</Link> ·{" "}
           <Link href="/tools/">Free web calculators</Link> ·{" "}
           <Link href="/faq/">FAQ</Link> ·{" "}

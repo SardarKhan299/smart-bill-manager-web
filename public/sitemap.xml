@@ -65,4 +65,34 @@
   <url><loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/blog/biweekly-budget-planner/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/blog/rocket-money-alternative/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/blog/bill-organizer-stop-late-fees/</loc><image:image><image:loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/images/discover/bill-tracking.svg</image:loc></image:image><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/vs/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/vs/ynab/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/vs/rocket-money/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/mint-alternative-offline/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://smart-bill-manager-web.sardar-khan299.workers.dev/best-offline-bill-tracker-android/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
