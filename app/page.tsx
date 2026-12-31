@@ -3,9 +3,9 @@ import Link from "next/link";
 import { DesktopQrBridge, OpenInAppCta, PlayCta } from "./conversion-cta";
 
 export const metadata: Metadata = {
-  title: "Smart Bill Manager – Offline Bill Tracker, Receipt Scanner & Budget App",
+  title: "Smart Bill Manager – Offline Bill & Safe-to-Spend App",
   description:
-    "Smart Bill Manager is a private, offline-first Android app for tracking household bills, subscriptions, daily cash expenses, receipts, warranties and Safe-to-Spend.",
+    "Private, offline-first Android app for tracking bills, subscriptions, receipts, warranties and daily Safe-to-Spend — zero bank login required.",
   keywords: [
     "smart bill manager",
     "offline bill tracker app",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Smart Bill Manager – Offline Bill Tracker, Receipt Scanner & Budget App",
+    title: "Smart Bill Manager – Offline Bill & Safe-to-Spend App",
     description:
       "Track bills, subscriptions, daily cash expenses, receipts and warranties privately on Android — no bank login required.",
     url: "/",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Smart Bill Manager – Offline Bill Tracker, Receipt Scanner & Budget App",
+    title: "Smart Bill Manager – Offline Bill & Safe-to-Spend App",
     description:
       "Know what you owe and what you can safely spend with a private, local-first Android finance app.",
     images: ["/og-image.svg"],
@@ -205,6 +205,61 @@ export default function Home() {
             <Link className="btn btn-secondary" href="/blog/">
               Read the Smart Bill Manager blog
             </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section section-muted">
+        <div className="container">
+          <div className="section-head">
+            <div className="kicker">OFFLINE-FIRST COMPARISON</div>
+            <h2>How does Smart Bill Manager compare to cloud budget apps?</h2>
+            <p className="lead">
+              Smart Bill Manager stores your bills, receipts and Safe-to-Spend math locally on Android with zero bank credentials, instead of charging $100+/yr for cloud bank syncing.
+            </p>
+          </div>
+          <div className="comparison" style={{ overflowX: "auto" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 15 }}>
+              <thead>
+                <tr style={{ background: "var(--bg-muted)", borderBottom: "1px solid var(--border-subtle)" }}>
+                  <th style={{ padding: "14px 16px" }}>Feature</th>
+                  <th style={{ padding: "14px 16px" }}>Smart Bill Manager</th>
+                  <th style={{ padding: "14px 16px" }}>Cloud Bank-Sync Apps</th>
+                  <th style={{ padding: "14px 16px" }}>Spreadsheets</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "14px 16px", fontWeight: 700 }}>Bank Login / Plaid Required</td>
+                  <td style={{ padding: "14px 16px" }}>No — 100% offline &amp; private</td>
+                  <td style={{ padding: "14px 16px" }}>Usually required</td>
+                  <td style={{ padding: "14px 16px" }}>No</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "14px 16px", fontWeight: 700 }}>Safe-to-Spend After Bills</td>
+                  <td style={{ padding: "14px 16px" }}>Automatic daily calculation</td>
+                  <td style={{ padding: "14px 16px" }}>Varies / delayed sync</td>
+                  <td style={{ padding: "14px 16px" }}>Manual formulas</td>
+                </tr>
+                <tr style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+                  <td style={{ padding: "14px 16px", fontWeight: 700 }}>On-Device Receipt OCR &amp; Warranties</td>
+                  <td style={{ padding: "14px 16px" }}>Built-in locally</td>
+                  <td style={{ padding: "14px 16px" }}>Rare / cloud-uploaded</td>
+                  <td style={{ padding: "14px 16px" }}>Not included</td>
+                </tr>
+                <tr>
+                  <td style={{ padding: "14px 16px", fontWeight: 700 }}>Pricing</td>
+                  <td style={{ padding: "14px 16px" }}>Free core · Pro $12.99/yr or $24.99 once</td>
+                  <td style={{ padding: "14px 16px" }}>$60–$109/yr recurring</td>
+                  <td style={{ padding: "14px 16px" }}>Free, high manual upkeep</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="related">
+            Detailed breakdowns: <Link href="/vs/ynab/">Smart Bill Manager vs YNAB</Link> ·{" "}
+            <Link href="/vs/rocket-money/">vs Rocket Money</Link> ·{" "}
+            <Link href="/mint-alternative-offline/">Offline Mint Alternatives</Link>
           </p>
         </div>
       </section>
